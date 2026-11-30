@@ -1,9 +1,9 @@
 # Current campus coverage
 
-Term: **Fall 2026**. Latest source fetch: `2026-11-23T10:31:25Z`.
+Term: **Fall 2026**. Latest source fetch: `2026-11-30T10:32:20Z`.
 
-186 requested of 186 discovered departments; 4450 course listings; 12835 registration sections; 13636 meetings.
-Meetings with missing instructors: 521. Multiple instructors: 4050. Unresolved listed instructor occurrences: 18749.
+186 requested of 186 discovered departments; 4444 course listings; 12830 registration sections; 13631 meetings.
+Meetings with missing instructors: 515. Multiple instructors: 4100. Unresolved listed instructor occurrences: 18849.
 
 Counts retain separate registration records and are not unique teaching groups or professors. Missing source labels and empty schedules are explicitly marked, never invented.
 
@@ -18,7 +18,7 @@ Counts retain separate registration records and are not unique teaching groups o
 | AE | collected | 37 | 119 | 124 | 6 |
 | AFAS | collected | 6 | 11 | 13 | 0 |
 | AFRO | collected | 24 | 51 | 51 | 0 |
-| AFST | collected | 17 | 21 | 26 | 3 |
+| AFST | collected | 16 | 20 | 25 | 2 |
 | AGCM | collected | 4 | 4 | 4 | 0 |
 | AGED | collected | 7 | 9 | 9 | 0 |
 | AHS | collected | 3 | 6 | 6 | 1 |
@@ -56,7 +56,7 @@ Counts retain separate registration records and are not unique teaching groups o
 | CEE | collected | 58 | 186 | 200 | 2 |
 | CGGE | collected | 1 | 1 | 1 | 0 |
 | CHBE | collected | 33 | 55 | 56 | 8 |
-| CHEM | collected | 57 | 561 | 605 | 7 |
+| CHEM | collected | 57 | 562 | 606 | 7 |
 | CHIN | collected | 6 | 10 | 17 | 1 |
 | CHP | collected | 1 | 2 | 2 | 0 |
 | CI | collected | 52 | 102 | 107 | 4 |
@@ -74,7 +74,7 @@ Counts retain separate registration records and are not unique teaching groups o
 | DTX | collected | 3 | 7 | 10 | 0 |
 | EALC | collected | 27 | 66 | 66 | 5 |
 | ECE | collected | 109 | 367 | 378 | 6 |
-| ECON | collected | 44 | 211 | 217 | 3 |
+| ECON | collected | 44 | 211 | 217 | 2 |
 | EDPR | collected | 8 | 31 | 38 | 0 |
 | EDUC | collected | 8 | 47 | 49 | 0 |
 | EIL | collected | 9 | 14 | 14 | 2 |
@@ -89,7 +89,7 @@ Counts retain separate registration records and are not unique teaching groups o
 | ESE | collected | 22 | 31 | 31 | 1 |
 | ESL | collected | 17 | 62 | 62 | 0 |
 | ETMA | collected | 22 | 37 | 38 | 8 |
-| EURO | collected | 7 | 8 | 8 | 2 |
+| EURO | collected | 6 | 7 | 7 | 1 |
 | EXP | collected | 2 | 26 | 26 | 1 |
 | FAA | collected | 14 | 38 | 38 | 0 |
 | FIN | collected | 66 | 121 | 122 | 4 |
@@ -131,7 +131,7 @@ Counts retain separate registration records and are not unique teaching groups o
 | LCTL | collected | 4 | 8 | 9 | 0 |
 | LEAD | collected | 6 | 21 | 21 | 0 |
 | LER | collected | 32 | 44 | 44 | 2 |
-| LING | collected | 36 | 76 | 76 | 3 |
+| LING | collected | 35 | 75 | 75 | 2 |
 | LLS | collected | 29 | 50 | 50 | 3 |
 | MACS | collected | 34 | 97 | 99 | 2 |
 | MATH | collected | 70 | 412 | 417 | 28 |
@@ -152,7 +152,7 @@ Counts retain separate registration records and are not unique teaching groups o
 | NPRE | collected | 26 | 48 | 51 | 6 |
 | NRES | collected | 45 | 90 | 108 | 4 |
 | NS | collected | 7 | 8 | 8 | 0 |
-| NUTR | collected | 15 | 48 | 49 | 2 |
+| NUTR | collected | 14 | 47 | 48 | 2 |
 | PATH | collected | 31 | 33 | 33 | 5 |
 | PERS | collected | 3 | 3 | 6 | 0 |
 | PHIL | collected | 37 | 69 | 74 | 5 |
@@ -160,15 +160,15 @@ Counts retain separate registration records and are not unique teaching groups o
 | PLPA | collected | 3 | 4 | 4 | 1 |
 | POL | collected | 3 | 3 | 3 | 1 |
 | PORT | collected | 11 | 18 | 20 | 2 |
-| PS | collected | 58 | 103 | 103 | 4 |
+| PS | collected | 57 | 102 | 102 | 4 |
 | PSM | collected | 4 | 13 | 13 | 0 |
 | PSYC | collected | 81 | 286 | 288 | 3 |
 | QUEC | collected | 2 | 4 | 4 | 0 |
 | REES | collected | 5 | 5 | 5 | 3 |
-| REL | collected | 23 | 50 | 51 | 3 |
+| REL | collected | 22 | 49 | 50 | 2 |
 | RHET | collected | 4 | 107 | 114 | 2 |
 | RST | collected | 52 | 64 | 74 | 2 |
-| RUSS | collected | 13 | 18 | 18 | 3 |
+| RUSS | collected | 12 | 17 | 17 | 2 |
 | SAME | collected | 7 | 7 | 9 | 1 |
 | SBC | collected | 7 | 7 | 7 | 0 |
 | SCAN | collected | 8 | 14 | 14 | 2 |
@@ -183,7 +183,7 @@ Counts retain separate registration records and are not unique teaching groups o
 | STAT | collected | 43 | 162 | 167 | 4 |
 | SWAH | collected | 4 | 5 | 9 | 0 |
 | TAM | collected | 29 | 152 | 152 | 20 |
-| TE | collected | 20 | 46 | 46 | 0 |
+| TE | collected | 21 | 47 | 47 | 0 |
 | THEA | collected | 83 | 299 | 303 | 8 |
 | TMGT | collected | 2 | 3 | 3 | 0 |
 | TRST | collected | 9 | 18 | 18 | 0 |
