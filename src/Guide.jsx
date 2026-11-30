@@ -100,6 +100,8 @@ export default function Guide({ guide }) {
   const filter = (changes) => update({ ...changes, page: 1, person: '', course: '' })
   const term = model.terms.some((t) => t.id === state.term) ? state.term : ''
   const subject = model.subjects.includes(state.subject) ? state.subject : ''
+  const metricSort = state.view === 'courses' ? 'gpa' : 'rating'
+  const sortedByMetric = state.sort === metricSort
   const ratedFirst = isProfessorBrowse({ ...state, subject, term })
   const results = useMemo(() => searchResults(model, { ...state, subject, term }), [model, state, subject, term])
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE))
@@ -140,8 +142,14 @@ export default function Guide({ guide }) {
           {(state.q || subject || term) && <button className="text-button" onClick={() => filter({ q: '', subject: '', term: '' })}>Clear filters</button>}
         </div>
         <table className="results-table"><caption className="sr-only">{state.view === 'professors' ? 'Professor' : 'Course'} search results</caption>
-          <thead><tr><th scope="col" aria-sort={state.sort === 'name' || state.view === 'courses' ? 'ascending' : 'none'}><button className="sort-button" onClick={() => filter({ sort: 'name' })}>{state.view === 'professors' ? 'Name' : 'Course'} <span aria-hidden="true">↓</span></button></th>
-            <th scope="col" aria-sort={state.view === 'professors' && state.sort === 'rating' ? 'descending' : 'none'}>{state.view === 'professors' ? <button className="sort-button" onClick={() => filter({ sort: 'rating' })}>RMP <span aria-hidden="true">↓</span></button> : <abbr title="Enrollment-weighted GPA from verified grade records">GPA</abbr>}</th></tr></thead>
+          <thead><tr>
+            <th scope="col" aria-sort={sortedByMetric ? 'none' : 'ascending'}><button className="sort-button" onClick={() => filter({ sort: 'name' })}>{state.view === 'professors' ? 'Name' : 'Course'} <span aria-hidden="true">↓</span></button></th>
+            <th scope="col" aria-sort={sortedByMetric ? 'descending' : 'none'}>
+              <button className="sort-button" onClick={() => filter({ sort: metricSort })}>
+                {metricSort === 'gpa' ? <abbr title="Enrollment-weighted GPA from verified grade records">GPA</abbr> : 'RMP'} <span aria-hidden="true">↓</span>
+              </button>
+            </th>
+          </tr></thead>
           <tbody>{pageRows.map((row) => { const id = row.professor_id || row.entry_id || row.course_code; const selected = person && resultId(person) === id || course?.course_code === id; return <tr className={selected ? 'selected' : ''} key={id}>
             <td><button id={`result-${id}`} className="result-link" aria-current={selected ? 'true' : undefined} onClick={() => select(state.view === 'professors' ? { person: id, course: '' } : { person: '', course: id })}>
               <strong>{state.view === 'professors' ? row.display_name : row.course_code}{state.view === 'professors' && hasGpaFor(model, row, subject, term) && <GpaIcon />}</strong>
