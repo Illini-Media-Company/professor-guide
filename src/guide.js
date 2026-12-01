@@ -78,9 +78,20 @@ export function searchResults(model, state) {
   const needle = normalize(state.q).trim()
   const matches = (text) => needle.split(/\s+/).every((part) => text.includes(part)) || text.replace(/\s+/g, '').includes(needle.replace(/\s+/g, ''))
   if (state.view === 'courses') {
-    return [...model.courses.values()].filter((c) => (!state.subject || c.course_code.split(' ')[0] === state.subject) &&
+    const filtered = [...model.courses.values()].filter((c) => (!state.subject || c.course_code.split(' ')[0] === state.subject) &&
       (!state.term || (c.term_ids ? c.term_ids.includes(state.term) : model.peopleFor(c.course_code, state.term).length > 0)) && matches(normalize(`${c.course_code} ${c.title || ''}`)))
-      .sort((a, b) => a.course_code.localeCompare(b.course_code, 'en', { numeric: true }))
+    const compareCourseCodes = (a, b) => a.course_code.localeCompare(b.course_code, 'en', { numeric: true })
+    if (state.sort !== 'gpa') return filtered.sort(compareCourseCodes)
+
+    const gpas = new Map(filtered.map(({ course_code }) => [course_code, model.courseGpa(course_code, state.term)]))
+    return filtered.sort((a, b) => {
+      const aGpa = gpas.get(a.course_code)
+      const bGpa = gpas.get(b.course_code)
+      if (aGpa === bGpa) return compareCourseCodes(a, b)
+      if (aGpa == null) return 1
+      if (bGpa == null) return -1
+      return bGpa - aGpa
+    })
   }
   const ratedFirst = isProfessorBrowse(state)
   const filtered = model.people.filter((p) => matches(p.searchText) && (!state.subject && !state.term || p.courses.some((c) =>
@@ -101,8 +112,9 @@ export function searchResults(model, state) {
 
 export function readState() {
   const params = new URLSearchParams(window.location.hash.slice(1))
+  const sort = params.get('sort')
   return { view: params.get('view') === 'courses' ? 'courses' : 'professors', q: params.get('q') || '',
-    subject: params.get('subject') || '', term: params.get('term') || '', sort: params.get('sort') === 'rating' ? 'rating' : 'name',
+    subject: params.get('subject') || '', term: params.get('term') || '', sort: ['name', 'rating', 'gpa'].includes(sort) ? sort : 'name',
     page: Math.max(1, Number(params.get('page')) || 1), person: params.get('person') || '', course: params.get('course') || '' }
 }
 

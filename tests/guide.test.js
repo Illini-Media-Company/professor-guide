@@ -86,6 +86,43 @@ test('Subject and semester filters apply to the same verified assignment', () =>
   assert.equal(searchResults(model, { ...state, view: 'courses', q: 'CS101' }).length, 1)
 })
 
+const courseSortModel = createModel({
+  ...index,
+  courses: ['CS 100', 'CS 4', 'CS 20', 'CS 3', 'CS 10', 'CS 2'].map((course_code) => ({
+    course_code, title: 'Computing', term_ids: ['2025-fall', '2025-spring'],
+  })),
+  grade_records: [
+    grade('top', 4, 10, 'CS 20'),
+    grade('tie-later', 3, 10, 'CS 10'),
+    grade('tie-earlier', 3, 10, 'CS 2'),
+    grade('zero', 0, 10, 'CS 4'),
+    grade('spring-top', 4, 10, 'CS 2', '2025-spring'),
+    grade('spring-next', 3.5, 10, 'CS 20', '2025-spring'),
+  ],
+})
+const courseState = { ...state, view: 'courses', sort: 'gpa' }
+const sortedCodes = (changes = {}) => searchResults(courseSortModel, { ...courseState, ...changes }).map((c) => c.course_code)
+
+test('Course GPA sort is descending, keeps zero ahead of Pending, and breaks ties by numeric course code', () => {
+  assert.deepEqual(sortedCodes(), ['CS 20', 'CS 2', 'CS 10', 'CS 4', 'CS 3', 'CS 100'])
+})
+
+test('Course GPA sort uses the selected semester and preserves search and subject filters', () => {
+  assert.deepEqual(sortedCodes({ term: '2025-fall' }), ['CS 20', 'CS 2', 'CS 10', 'CS 4', 'CS 3', 'CS 100'])
+  assert.deepEqual(sortedCodes({ term: '2025-spring', subject: 'CS', q: 'Computing' }), ['CS 2', 'CS 20', 'CS 3', 'CS 4', 'CS 10', 'CS 100'])
+  assert.deepEqual(sortedCodes({ term: '2025-spring', subject: 'CS', q: 'cs20' }), ['CS 20'])
+  assert.deepEqual(sortedCodes({ subject: 'MATH' }), [])
+})
+
+test('Sorts from the other view fall back to name order', () => {
+  const alphabeticCodes = ['CS 2', 'CS 3', 'CS 4', 'CS 10', 'CS 20', 'CS 100']
+  assert.deepEqual(sortedCodes({ sort: 'name' }), alphabeticCodes)
+  assert.deepEqual(sortedCodes({ sort: 'rating' }), alphabeticCodes)
+
+  const model = createModel(index)
+  assert.deepEqual(searchResults(model, { ...state, sort: 'gpa' }), searchResults(model, state))
+})
+
 test('Semester history follows the academic calendar rather than alphabetical season names', () => {
   const rows = ['fall', 'winter', 'summer', 'spring'].map((s) => grade(s, 3, 1, 'CS 101', `2025-${s}`))
   assert.deepEqual(semesterHistory(rows).map((r) => r.term), ['2025-winter', '2025-spring', '2025-summer', '2025-fall'])
