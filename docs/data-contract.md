@@ -105,7 +105,7 @@ The pipeline consumes normalized grade, professor, and verified-occurrence input
 
 ## Campus and integration publication (additive, implemented)
 
-All current and historical production data is resolved through `integration.json`. The current campus schedule and each archived semester use the v1 Course Explorer format. The data page displays actual coverage and per-term downloads without hard-coded course samples.
+Resolve production data through `integration.json`. The guide’s **About the data** section links to the current campus schedule and the teaching-history index. Follow the index’s `snapshot` reference to download an individual semester. Current and archived snapshots use the v1 Course Explorer format.
 
 Department batches use the live-verified `SUBJECT.xml?mode=cascade` endpoint. Canonical course/section `source_url` and course `detail_source_url` still point to their individual XML resources; they do not claim those resources were separately fetched. Optional `index_response_url` and `detail_response_url` identify the actual department index/batch responses. `sources` contains those actual URLs and fetch times. Sections include `response_source_url` for their batch. Course collection time is the latest index/batch fetch; section collection time is the batch fetch. The validator follows actual response URLs when present and canonical course URLs otherwise; this remains part of the v1 snapshot contract.
 

@@ -50,6 +50,19 @@ test('pending ratings do not exclude instructors or turn into zero scores', asyn
   await expect(page.locator('.ratings-grid .pending')).toHaveCount(4)
   await expect(page.locator('.ratings-grid')).not.toContainText('0 / 5')
   await expect(page.getByText('Verified RMP data is pending.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Add this professor to Rate My Professors' })).toHaveAttribute(
+    'href', 'https://www.ratemyprofessors.com/add/professor')
+})
+
+test('a verified RMP profile with a pending rating has one rating link', async ({ page }) => {
+  const person = index.professors.find((p) => p.rmp?.source_url && p.rmp.overall_quality == null)
+  await page.goto('/professor-guide/')
+  await searchAndSelect(page, person)
+  const ratings = page.getByRole('region', { name: 'Student ratings' })
+  await expect(ratings.getByRole('link')).toHaveCount(1)
+  await expect(ratings.getByRole('link', { name: 'Rate this professor on Rate My Professors' }))
+    .toHaveAttribute('href', person.rmp.source_url)
+  await expect(ratings).toContainText('Checked')
 })
 
 test('per-course GPA agrees with source weights and semester changes leave RMP professor-wide', async ({ page }) => {

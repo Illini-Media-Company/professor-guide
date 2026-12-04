@@ -4,7 +4,9 @@ export function Pending() {
   return <span className="pending">Pending</span>
 }
 
-export function Ratings({ rmp }) {
+export function Ratings({ rmp, identified }) {
+  const profileUrl = rmp?.source_url
+  const promptForRating = identified && rmp?.overall_quality == null
   const items = [
     ['Overall rating', rmp?.overall_quality, (v) => v.toFixed(1), '/ 5'],
     ['Difficulty', rmp?.difficulty, (v) => v.toFixed(1), '/ 5'],
@@ -16,7 +18,15 @@ export function Ratings({ rmp }) {
     <dl className="ratings-grid">{items.map(([label, value, format, suffix]) => <div key={label}>
       <dt>{label}</dt><dd>{value == null ? <Pending /> : <>{format(value)} <small>{suffix}</small></>}</dd>
     </div>)}</dl>
-    <p className="fine-print">{rmp?.source_url ? <><a href={rmp.source_url} target="_blank" rel="noopener noreferrer">Rate My Professors ↗</a> · Checked {dateLabel(rmp.collected_at)}.</> : 'Verified RMP data is pending.'}</p>
+    <p className="fine-print">{profileUrl ? <>
+      <a href={profileUrl} target="_blank" rel="noopener noreferrer">
+        {promptForRating ? 'Rate this professor on Rate My Professors' : 'Rate My Professors'} <span aria-hidden="true">↗</span>
+      </a> · Checked {dateLabel(rmp.collected_at)}.
+    </> : 'Verified RMP data is pending.'}</p>
+    {promptForRating && !profileUrl && <a className="source-link"
+      href="https://www.ratemyprofessors.com/add/professor" target="_blank" rel="noopener noreferrer">
+      Add this professor to Rate My Professors <span aria-hidden="true">↗</span>
+    </a>}
   </section>
 }
 

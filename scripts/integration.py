@@ -341,8 +341,7 @@ def validate_bundle(directory):
     if manifest['data_kind'] == 'live':
         from scripts.archive import validate_department_coverage
         validate_department_coverage(documents['schedule'], documents['department_coverage'])
-    for name in ("schedule", "history"):
-        validate_document(documents[name])
+    validate_document(documents["schedule"])
     inputs = {name: validate_input(documents[name], name) for name in ("gpa", "professors", "verified_occurrences") if name in documents}
     attribution = attribute_grades(documents["schedule"], documents["history"], inputs)
     require(documents["attributions"] == attribution, "Inconsistent grade attributions")

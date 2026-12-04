@@ -70,7 +70,6 @@ def main():
             schedule = collect(client, config["current_term"], path)
             coverage = read(path.with_suffix(".coverage.json"))
         validate_department_coverage(schedule, coverage)
-        normal_ttl = client.cache_ttl
         if args.refresh_history:
             client.cache_ttl = 0
         history = collect_archive(client, config["archive_start_year"], config["current_term"],
@@ -79,7 +78,6 @@ def main():
         for grade in inputs.get('gpa', {}).get('records', []):
             require(grade['term_id'] in history['requested_terms'],
                     f'GPA term {grade["term_id"]} is outside the archive; review collection.json before publishing')
-        client.cache_ttl = normal_ttl
         require(schedule["term"]["id"] == config["current_term"], "Selected term and collected schedule disagree")
         reports = {Path("docs/current-coverage.md"): report_current({"current_term": schedule["term"], "coverage": counts(schedule["sections"]), "collected_at": schedule["collected_at"]}, coverage),
                    Path("docs/integration-history-coverage.md"): render_archive_report(history)}

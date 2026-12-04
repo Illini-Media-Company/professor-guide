@@ -38,7 +38,7 @@ function Profile({ person, model, courseCode, term, selectCourse }) {
       {unresolved && <p className="identity-note">Names recorded in {person.subjects.join(' · ')} schedules are grouped by spelling and initials. The same abbreviation may refer to different people. Full identity verification is pending.</p>}
       {person.source_entries.length > 0 && <p className="identity-note">Grouped schedule names: {person.names.filter((name) => unresolved || name !== person.display_name).join(' · ') || person.display_name}. These teaching records include name-based matches; GPA uses verified records only.</p>}
     </div>
-    <Ratings rmp={person.rmp} />
+    <Ratings rmp={person.rmp} identified={!unresolved} />
     <section className="teaching-section" aria-labelledby="teaching-title">
       <div className="section-heading"><h3 id="teaching-title">Course grades</h3></div>
       {code ? <><label className="field course-picker"><span>Course</span><select value={code} onChange={(e) => selectCourse(e.target.value)}>

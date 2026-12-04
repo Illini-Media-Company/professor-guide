@@ -7,7 +7,6 @@ Existing identity IDs, grades, occurrence links and ratings are preserved.
 import argparse
 from collections import defaultdict
 from copy import deepcopy
-from pathlib import Path
 
 from scripts.data_contract import atomic_write_json, timestamp
 from scripts.integration import read, validate_input
