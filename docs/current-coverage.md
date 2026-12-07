@@ -1,9 +1,9 @@
 # Current campus coverage
 
-Term: **Fall 2026**. Latest source fetch: `2026-11-30T10:32:20Z`.
+Term: **Fall 2026**. Latest source fetch: `2026-12-07T10:31:49Z`.
 
-186 requested of 186 discovered departments; 4444 course listings; 12830 registration sections; 13631 meetings.
-Meetings with missing instructors: 515. Multiple instructors: 4100. Unresolved listed instructor occurrences: 18849.
+186 requested of 186 discovered departments; 4443 course listings; 12829 registration sections; 13630 meetings.
+Meetings with missing instructors: 514. Multiple instructors: 4106. Unresolved listed instructor occurrences: 18890.
 
 Counts retain separate registration records and are not unique teaching groups or professors. Missing source labels and empty schedules are explicitly marked, never invented.
 
@@ -97,7 +97,7 @@ Counts retain separate registration records and are not unique teaching groups o
 | FSHN | collected | 55 | 90 | 102 | 7 |
 | GC | collected | 2 | 2 | 2 | 0 |
 | GEOL | collected | 32 | 76 | 77 | 12 |
-| GER | collected | 24 | 40 | 40 | 6 |
+| GER | collected | 23 | 39 | 39 | 5 |
 | GGIS | collected | 35 | 68 | 70 | 5 |
 | GLBL | collected | 23 | 46 | 48 | 1 |
 | GMC | collected | 1 | 1 | 1 | 1 |
