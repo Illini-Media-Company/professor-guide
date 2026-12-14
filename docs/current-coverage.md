@@ -1,9 +1,9 @@
 # Current campus coverage
 
-Term: **Fall 2026**. Latest source fetch: `2026-12-07T10:31:49Z`.
+Term: **Fall 2026**. Latest source fetch: `2026-12-14T10:35:26Z`.
 
-186 requested of 186 discovered departments; 4443 course listings; 12829 registration sections; 13630 meetings.
-Meetings with missing instructors: 514. Multiple instructors: 4106. Unresolved listed instructor occurrences: 18890.
+186 requested of 186 discovered departments; 4443 course listings; 12828 registration sections; 13629 meetings.
+Meetings with missing instructors: 514. Multiple instructors: 4105. Unresolved listed instructor occurrences: 18890.
 
 Counts retain separate registration records and are not unique teaching groups or professors. Missing source labels and empty schedules are explicitly marked, never invented.
 
@@ -176,7 +176,7 @@ Counts retain separate registration records and are not unique teaching groups o
 | SHS | collected | 42 | 83 | 98 | 11 |
 | SLAV | collected | 6 | 8 | 8 | 2 |
 | SLCL | collected | 1 | 1 | 1 | 1 |
-| SOC | collected | 41 | 77 | 78 | 5 |
+| SOC | collected | 41 | 76 | 77 | 5 |
 | SOCW | collected | 51 | 115 | 138 | 7 |
 | SPAN | collected | 39 | 152 | 210 | 4 |
 | SPED | collected | 23 | 34 | 34 | 5 |
